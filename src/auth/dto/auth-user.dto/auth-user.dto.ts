@@ -5,4 +5,5 @@ export class AuthUserDto {
   phone!: string | null;
   emailVerifiedAt!: string | null;
   createdAt!: string;
+  isTfaEnabled: boolean;
 }

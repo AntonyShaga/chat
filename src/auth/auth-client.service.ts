@@ -68,17 +68,18 @@ export class AuthClientService {
     }
 
     if (
-      !isRecord(user) ||
-      typeof user.id !== 'string' ||
-      !user.id ||
-      typeof user.name !== 'string' ||
-      !isNullableString(user.email) ||
-      !isNullableString(user.phone) ||
-      !isNullableString(user.emailVerifiedAt) ||
-      typeof user.createdAt !== 'string'
+        !isRecord(user) ||
+        typeof user.id !== 'string' ||
+        !user.id ||
+        typeof user.name !== 'string' ||
+        !isNullableString(user.email) ||
+        !isNullableString(user.phone) ||
+        !isNullableString(user.emailVerifiedAt) ||
+        typeof user.isTfaEnabled !== 'boolean' ||
+        typeof user.createdAt !== 'string'
     ) {
       throw new BadGatewayException(
-        'Authentication service returned an invalid user',
+          'Authentication service returned an invalid user',
       );
     }
 
@@ -88,6 +89,7 @@ export class AuthClientService {
       email: user.email,
       phone: user.phone,
       emailVerifiedAt: user.emailVerifiedAt,
+      isTfaEnabled: user.isTfaEnabled,
       createdAt: user.createdAt,
     };
   }

@@ -17,13 +17,14 @@ model ChatProfile {
   id         String  @id @default(uuid())
   authUserId String? @unique
 
-  email       String?  @unique
-  phone       String?  @unique
-  displayName String   @db.VarChar(50)
-  avatarUrl   String?  @db.VarChar(2048)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  email        String? @unique
+  phone        String? @unique
+  displayName  String  @db.VarChar(50)
+  avatarUrl    String? @db.VarChar(2048)
+  isTfaEnabled Boolean @default(false)
 
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
 
   ownedRooms          Room[]           @relation("RoomOwner")

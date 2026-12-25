@@ -8,6 +8,7 @@ export type ChatProfile = {
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
+  isTfaEnabled: boolean;
 };
 export type RoomMember = {
   roomId: string;
