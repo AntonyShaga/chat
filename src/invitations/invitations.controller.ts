@@ -8,10 +8,10 @@ import {
   Query,
 } from '@nestjs/common';
 
-import { AcceptInvitationDto } from './dto/accept-invitation.dto';
-import { CreateInvitationDto } from './dto/create-invitation.dto';
-import { InvitationsService } from './invitations.service';
-import { ChatGateway } from '../messages/chat.gateway';
+import { AcceptInvitationDto } from './dto/accept-invitation.dto.ts';
+import { CreateInvitationDto } from './dto/create-invitation.dto.ts';
+import { InvitationsService } from './invitations.service.ts';
+import { ChatGateway } from '../messages/chat.gateway.ts';
 
 @Controller()
 export class InvitationsController {

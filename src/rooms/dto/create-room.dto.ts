@@ -7,7 +7,7 @@ import {
   MinLength,
 } from 'class-validator';
 
-import { RoomVisibility } from '../../generated/prisma/enums';
+import { RoomVisibility } from '../../generated/prisma/enums.ts';
 
 export class CreateRoomDto {
   @IsString()

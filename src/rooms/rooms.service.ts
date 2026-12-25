@@ -1,16 +1,16 @@
 import { randomUUID } from 'node:crypto';
-import { JoinRoomDto } from './dto/join-room.dto';
+import { JoinRoomDto } from './dto/join-room.dto.ts';
 import {
   ForbiddenException,
   Injectable,
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
-import { UpdateRoomDto } from './dto/update-room.dto';
-import { RoomMemberRole, RoomVisibility } from '../generated/prisma/enums';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateRoomDto } from './dto/create-room.dto';
-import { DeleteRoomDto } from './dto/delete-room.dto';
+import { UpdateRoomDto } from './dto/update-room.dto.ts';
+import { RoomMemberRole, RoomVisibility } from '../generated/prisma/enums.ts';
+import { PrismaService } from '../prisma/prisma.service.ts';
+import { CreateRoomDto } from './dto/create-room.dto.ts';
+import { DeleteRoomDto } from './dto/delete-room.dto.ts';
 @Injectable()
 export class RoomsService {
   constructor(private readonly prisma: PrismaService) {}

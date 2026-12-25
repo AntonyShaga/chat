@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 
-import { MessagesModule } from '../messages/messages.module';
-import { PrismaModule } from '../prisma/prisma.module';
-import { InvitationsController } from './invitations.controller';
-import { InvitationsService } from './invitations.service';
+import { MessagesModule } from '../messages/messages.module.ts';
+import { PrismaModule } from '../prisma/prisma.module.ts';
+import { InvitationsController } from './invitations.controller.ts';
+import { InvitationsService } from './invitations.service.ts';
 
 @Module({
   imports: [PrismaModule, MessagesModule],

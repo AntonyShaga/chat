@@ -6,10 +6,10 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-import { InvitationStatus, RoomMemberRole } from '../generated/prisma/enums';
-import { PrismaService } from '../prisma/prisma.service';
-import { AcceptInvitationDto } from './dto/accept-invitation.dto';
-import { CreateInvitationDto } from './dto/create-invitation.dto';
+import { InvitationStatus, RoomMemberRole } from '../generated/prisma/enums.ts';
+import { PrismaService } from '../prisma/prisma.service.ts';
+import { AcceptInvitationDto } from './dto/accept-invitation.dto.ts';
+import { CreateInvitationDto } from './dto/create-invitation.dto.ts';
 
 @Injectable()
 export class InvitationsService {
