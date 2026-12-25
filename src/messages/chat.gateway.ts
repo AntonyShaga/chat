@@ -8,11 +8,11 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 
-import { DeleteMessageEventDto } from './dto/delete-message-event.dto';
-import { EditMessageEventDto } from './dto/edit-message-event.dto';
-import { JoinRoomEventDto } from './dto/join-room-event.dto';
-import { SendMessageEventDto } from './dto/send-message-event.dto';
-import { MessagesService } from './messages.service';
+import { DeleteMessageEventDto } from './dto/delete-message-event.dto.ts';
+import { EditMessageEventDto } from './dto/edit-message-event.dto.ts';
+import { JoinRoomEventDto } from './dto/join-room-event.dto.ts';
+import { SendMessageEventDto } from './dto/send-message-event.dto.ts';
+import { MessagesService } from './messages.service.ts';
 
 @WebSocketGateway({
   cors: {

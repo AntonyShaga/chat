@@ -6,10 +6,10 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateMessageDto } from './dto/create-message.dto';
-import { MessageHistoryQueryDto } from './dto/message-history-query.dto';
-import { UpdateMessageDto } from './dto/update-message.dto';
+import { PrismaService } from '../prisma/prisma.service.ts';
+import { CreateMessageDto } from './dto/create-message.dto.ts';
+import { MessageHistoryQueryDto } from './dto/message-history-query.dto.ts';
+import { UpdateMessageDto } from './dto/update-message.dto.ts';
 
 type MessageCursor = {
   createdAt: string;

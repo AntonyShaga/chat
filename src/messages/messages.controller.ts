@@ -10,11 +10,11 @@ import {
   Query,
 } from '@nestjs/common';
 
-import { CreateMessageDto } from './dto/create-message.dto';
-import { DeleteMessageDto } from './dto/delete-message.dto';
-import { MessageHistoryQueryDto } from './dto/message-history-query.dto';
-import { UpdateMessageDto } from './dto/update-message.dto';
-import { MessagesService } from './messages.service';
+import { CreateMessageDto } from './dto/create-message.dto.ts';
+import { DeleteMessageDto } from './dto/delete-message.dto.ts';
+import { MessageHistoryQueryDto } from './dto/message-history-query.dto.ts';
+import { UpdateMessageDto } from './dto/update-message.dto.ts';
+import { MessagesService } from './messages.service.ts';
 
 @Controller('rooms/:roomId/messages')
 export class MessagesController {
