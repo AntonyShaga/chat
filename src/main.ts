@@ -6,8 +6,9 @@ import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
+import {AppModule} from "./app.module.ts";
 
-import { AppModule } from './app.module';
+
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
