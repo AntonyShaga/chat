@@ -1,6 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-// eslint-disable-next-line max-len
-import { AccessTokenPayload } from '../../interfaces/access-token-payload.interface';
+import { AccessTokenPayload } from '../../interfaces/access-token-payload.interface.ts';
 
 export const CurrentUser = createParamDecorator(
   (data: keyof AccessTokenPayload | undefined, context: ExecutionContext) => {

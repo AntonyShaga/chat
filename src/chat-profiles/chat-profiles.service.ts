@@ -3,9 +3,9 @@ import {
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateChatProfileDto } from './dto/create-chat-profile.dto';
-import { UpdateChatProfileDto } from './dto/update-chat-profile.dto';
+import { PrismaService } from '../prisma/prisma.service.ts';
+import { CreateChatProfileDto } from './dto/create-chat-profile.dto.ts';
+import { UpdateChatProfileDto } from './dto/update-chat-profile.dto.ts';
 
 @Injectable()
 export class ChatProfilesService {

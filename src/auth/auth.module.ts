@@ -1,8 +1,8 @@
 import { forwardRef, Module } from '@nestjs/common';
 
-import { AuthClientService } from './auth-client.service';
-import { AuthController } from './auth.controller';
-import { ChatProfilesModule } from '../chat-profiles/chat-profiles.module';
+import { AuthClientService } from './auth-client.service.ts';
+import { AuthController } from './auth.controller.ts';
+import { ChatProfilesModule } from '../chat-profiles/chat-profiles.module.ts';
 
 @Module({
   imports: [forwardRef(() => ChatProfilesModule)],

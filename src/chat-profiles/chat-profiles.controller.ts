@@ -10,13 +10,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import { ChatProfilesService } from './chat-profiles.service';
-import { CreateChatProfileDto } from './dto/create-chat-profile.dto';
-// eslint-disable-next-line max-len
-import { SearchChatProfilesQueryDto } from './dto/search-chat-profiles-query.dto';
-import { UpdateChatProfileDto } from './dto/update-chat-profile.dto';
-import { AccessTokenGuard } from '../auth/guards/access-token.guard';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { ChatProfilesService } from './chat-profiles.service.ts';
+import { CreateChatProfileDto } from './dto/create-chat-profile.dto.ts';
+import { SearchChatProfilesQueryDto } from './dto/search-chat-profiles-query.dto.ts';
+import { UpdateChatProfileDto } from './dto/update-chat-profile.dto.ts';
+import { AccessTokenGuard } from '../auth/guards/access-token.guard.ts';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.ts';
 
 @Controller('chat-profiles')
 export class ChatProfilesController {

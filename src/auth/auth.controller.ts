@@ -5,8 +5,8 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 
-import { AuthClientService } from './auth-client.service';
-import { ChatProfilesService } from '../chat-profiles/chat-profiles.service';
+import {AuthClientService} from "./auth-client.service.ts";
+import {ChatProfilesService} from "../chat-profiles/chat-profiles.service.ts";
 
 @Controller('auth')
 export class AuthController {

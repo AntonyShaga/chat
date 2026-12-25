@@ -6,8 +6,8 @@ import {
 } from '@nestjs/common';
 import type { Request as ExpressRequest } from 'express';
 
-import { AuthClientService } from '../auth-client.service';
-import { AuthUserDto } from '../dto/auth-user.dto/auth-user.dto';
+import { AuthClientService } from '../auth-client.service.ts';
+import { AuthUserDto } from '../dto/auth-user.dto/auth-user.dto.ts';
 
 @Injectable()
 export class AccessTokenGuard implements CanActivate {

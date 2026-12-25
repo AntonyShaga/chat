@@ -4,7 +4,7 @@ import {
   ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { AuthUserDto } from './dto/auth-user.dto/auth-user.dto';
+import { AuthUserDto } from './dto/auth-user.dto/auth-user.dto.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
