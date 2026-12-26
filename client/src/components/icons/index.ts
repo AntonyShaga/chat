@@ -13,3 +13,4 @@ export { PanelLeftIcon } from './panel-left-icon';
 export { XIcon } from './x-icon';
 export { CheckIcon } from './check-icon';
 export { TriangleAlertIcon } from './triangle-alert-icon';
+export { MailIcon } from './mail-icon';
