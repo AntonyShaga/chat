@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const actions = new Set(['sign-in', 'sign-up', 'sign-out', 'verify-email']);
+const actions = new Set([
+  'sign-in',
+  'sign-up',
+  'sign-out',
+  'verify-email',
+  'confirm-email-change',
+]);
 
 const cookieOptions = {
   httpOnly: true,
