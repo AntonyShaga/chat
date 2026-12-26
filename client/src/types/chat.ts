@@ -10,6 +10,17 @@ export type ChatProfile = {
   deletedAt: string | null;
   isTfaEnabled: boolean;
 };
+
+export type AuthProfile = {
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  emailVerifiedAt: string | null;
+  createdAt: string;
+  isTfaEnabled: boolean;
+};
+
 export type RoomMember = {
   roomId: string;
   userId: string;
