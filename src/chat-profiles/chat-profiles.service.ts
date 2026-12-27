@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  BadRequestException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.ts';
 import { CreateChatProfileDto } from './dto/create-chat-profile.dto.ts';
 import { UpdateChatProfileDto } from './dto/update-chat-profile.dto.ts';
@@ -12,15 +8,6 @@ export class ChatProfilesService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(data: CreateChatProfileDto) {
-    const email = data.email?.trim().toLowerCase();
-    const phone = data.phone?.trim();
-
-    if (Boolean(email) === Boolean(phone)) {
-      throw new BadRequestException(
-        'Provide exactly one identifier: email or phone',
-      );
-    }
-
     const profile = await this.prisma.chatProfile.upsert({
       where: {
         authUserId: data.authUserId,
@@ -30,15 +17,14 @@ export class ChatProfilesService {
         authUserId: data.authUserId,
         displayName: data.displayName.trim(),
         avatarUrl: data.avatarUrl,
-        email,
-        phone,
       },
     });
 
-    return {
-      ...profile,
-      identifier: profile.email ?? profile.phone,
-    };
+    if (profile.deletedAt) {
+      throw new NotFoundException('Chat profile not found');
+    }
+
+    return profile;
   }
 
   async update(id: string, data: UpdateChatProfileDto) {
@@ -71,10 +57,6 @@ export class ChatProfilesService {
       where: {
         authUserId,
         deletedAt: null,
-      },
-      omit: {
-        email: false,
-        phone: false,
       },
     });
 

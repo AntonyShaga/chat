@@ -5,8 +5,8 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 
-import {AuthClientService} from "./auth-client.service.ts";
-import {ChatProfilesService} from "../chat-profiles/chat-profiles.service.ts";
+import { AuthClientService } from './auth-client.service.ts';
+import { ChatProfilesService } from '../chat-profiles/chat-profiles.service.ts';
 
 @Controller('auth')
 export class AuthController {
@@ -25,13 +25,9 @@ export class AuthController {
 
     const authUser = await this.authClientService.getCurrentUser(match[1]);
 
-    const chatProfile = await this.chatProfilesService.create({
+    return await this.chatProfilesService.create({
       authUserId: authUser.id,
       displayName: authUser.name,
-      email: authUser.email ?? undefined,
-      phone: authUser.phone ?? undefined,
     });
-
-    return chatProfile;
   }
 }

@@ -15,15 +15,7 @@ export class PrismaService extends PrismaClient implements PrismaLifecycle {
       connectionString,
     });
 
-    super({
-      adapter,
-      omit: {
-        chatProfile: {
-          email: true,
-          phone: true,
-        },
-      },
-    });
+    super({ adapter });
   }
 
   async onModuleInit(): Promise<void> {
