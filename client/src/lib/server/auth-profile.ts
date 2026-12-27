@@ -10,7 +10,7 @@ export const getCurrentAuthProfile = cache(async (): Promise<AuthProfile> => {
   const accessToken = cookieStore.get('accessToken')?.value;
 
   if (!accessToken) {
-    redirect('/');
+    redirect('/api/auth/clear-session');
   }
 
   const response = await fetch(`${process.env.AUTH_API_URL}/users/me`, {
@@ -21,7 +21,7 @@ export const getCurrentAuthProfile = cache(async (): Promise<AuthProfile> => {
   });
 
   if (response.status === 401) {
-    redirect('/');
+    redirect('/api/auth/clear-session');
   }
 
   console.log('Auth Service status:', response.status);

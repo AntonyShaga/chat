@@ -11,7 +11,7 @@ export const getCurrentChatProfile = cache(async (): Promise<ChatProfile> => {
   const accessToken = cookieStore.get('accessToken')?.value;
 
   if (!accessToken) {
-    redirect('/');
+    redirect('/api/auth/clear-session');
   }
 
   const response = await fetch(
@@ -25,7 +25,7 @@ export const getCurrentChatProfile = cache(async (): Promise<ChatProfile> => {
   );
 
   if (response.status === 401) {
-    redirect('/');
+    redirect('/api/auth/clear-session');
   }
   console.log('Chat Service status:', response.status);
 
