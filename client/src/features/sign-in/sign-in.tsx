@@ -1,5 +1,6 @@
 import { TextLink } from '@/components/ui';
 import { SignInForm } from './components/sign-in-form';
+import { GoogleAuthButton } from '@/components/auth/google-auth-button';
 
 export function SignIn() {
   return (
@@ -13,6 +14,8 @@ export function SignIn() {
       </div>
 
       <SignInForm />
+
+      <GoogleAuthButton mode="sign-in" />
 
       <p className="mt-4 text-center text-sm text-muted-foreground sm:mt-6">
         New to node chat? <TextLink href="/sign-up">Create an account</TextLink>

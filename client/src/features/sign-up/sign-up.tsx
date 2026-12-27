@@ -1,6 +1,7 @@
 import { TextLink } from '@/components/ui';
 
 import { SignUpForm } from './components/sign-up-form';
+import { GoogleAuthButton } from '@/components/auth/google-auth-button';
 
 export function SignUp() {
   return (
@@ -16,6 +17,8 @@ export function SignUp() {
       </header>
 
       <SignUpForm />
+
+      <GoogleAuthButton mode="sign-up" />
 
       <p className="mt-3 text-center text-sm text-muted-foreground sm:mt-5">
         Already have an account? <TextLink href="/sign-in">Sign in</TextLink>

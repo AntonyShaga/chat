@@ -1,4 +1,5 @@
-type AuthAction = 'sign-up' | 'sign-in' | 'sign-out' | 'verify-email';
+type AuthAction =
+  'sign-up' | 'sign-in' | 'sign-out' | 'verify-email' | 'google';
 
 type VerifyEmailResponse = {
   requiresSignIn: boolean;
@@ -53,4 +54,11 @@ export async function verifyEmail(token: string): Promise<VerifyEmailResponse> {
   const response = await authPost('verify-email', { token });
 
   return response.json();
+}
+
+export async function googleAuth(input: {
+  token: string;
+  tfaCode?: string;
+}): Promise<void> {
+  await authPost('google', input);
 }

@@ -6,6 +6,7 @@ const actions = new Set([
   'sign-out',
   'verify-email',
   'confirm-email-change',
+  'google',
 ]);
 
 const cookieOptions = {
@@ -116,6 +117,7 @@ export async function POST(
 
     const issuesTokens =
       action === 'sign-in' ||
+      action === 'google' ||
       (action === 'verify-email' && data?.requiresSignIn === false);
 
     if (
