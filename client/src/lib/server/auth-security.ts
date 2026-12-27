@@ -140,3 +140,16 @@ export async function resetPassword(
     cache: 'no-store',
   });
 }
+export async function resendVerification(email: string): Promise<Response> {
+  return fetch(
+    `${process.env.AUTH_API_URL}/authentication/resend-verification`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email }),
+      cache: 'no-store',
+    },
+  );
+}
