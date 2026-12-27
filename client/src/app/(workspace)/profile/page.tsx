@@ -4,14 +4,14 @@ import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type ChangeEvent, type FormEvent, useContext, useState } from 'react';
-
+import { signOut } from '@/lib/auth-api';
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
   LogOutIcon,
 } from '@/components/icons';
 import { updateChatProfile } from '@/lib/api';
-import { clearChatProfile, saveChatProfile } from '@/lib/profile-storage';
+import { clearChatProfile } from '@/lib/profile-storage';
 import { ChatProfileContext } from '@/app/chat-profile-provider';
 
 type UpdateProfileInput = {
@@ -78,6 +78,15 @@ export default function ProfilePage() {
     },
   });
 
+  const logout = useMutation({
+    mutationFn: signOut,
+
+    onSettled: () => {
+      clearChatProfile();
+      window.location.replace('/');
+    },
+  });
+
   if (!profile) {
     return null;
   }
@@ -130,8 +139,7 @@ export default function ProfilePage() {
   }
 
   function handleLogout() {
-    clearChatProfile();
-    router.replace('/');
+    logout.mutate();
   }
 
   return (
@@ -264,13 +272,14 @@ export default function ProfilePage() {
             </Link>
 
             <button
-              className="flex min-h-16 w-full items-center gap-3 border-t px-4 py-4 text-left text-sm font-medium text-destructive transition hover:bg-destructive/5 sm:min-h-20 sm:px-6 sm:py-5 sm:text-base"
+              className="flex min-h-16 w-full items-center gap-3 border-t px-4 py-4 text-left text-sm font-medium text-destructive transition hover:bg-destructive/5 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-20 sm:px-6 sm:py-5 sm:text-base"
               onClick={handleLogout}
+              disabled={logout.isPending}
               type="button"
             >
               <LogOutIcon className="size-5 shrink-0" />
 
-              <span>Log out</span>
+              <span>{logout.isPending ? 'Logging out...' : 'Log out'}</span>
             </button>
           </div>
         </div>
